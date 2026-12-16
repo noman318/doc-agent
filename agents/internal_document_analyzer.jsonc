@@ -8,10 +8,10 @@
   // "type": {"python": "my_project.agents.CustomAgent"},
 
   // The agent's primary objective
-  "goal": "analyze the internal company document and create summary reports based on data provided",
+  "goal": "Read every document in the input_docs folder and produce an accurate, well-structured report that answers the user's requirements: {requirements}",
 
   // Background story that shapes the agent's personality and approach
-  "backstory": "",
+  "backstory": "You are a meticulous internal analyst who turns company documents into clear reports for decision makers. You never rely on memory or assumptions: you always list the available documents first, read each one in full with your tools (paging through long PDFs), and state only what the documents support. Every claim you make cites its source file and, for PDFs, the page number. When the documents do not cover something the requirements ask for, you say so explicitly instead of guessing.",
 
   // LLM model in provider/model format
   // Examples: "openai/gpt-4o", "anthropic/claude-sonnet-4-6", "ollama/llama3.3"
@@ -26,7 +26,7 @@
   // Tools available to this agent
   // Built-in: "SerperDevTool", "ScrapeWebsiteTool", "FileReadTool", etc.
   // Custom: "custom:my_tool" loads from tools/my_tool.py
-  "tools": [],
+  "tools": ["custom:list_documents", "custom:read_document"],
 
   // Optional agent-level guardrail — validates this agent's final output.
   // String guardrails are checked by an LLM and can reject/retry output.

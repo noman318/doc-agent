@@ -13,20 +13,21 @@
 
       // What the task should accomplish
       // Use {placeholder} inputs here; crewai run prompts for missing values
-      "description": "analyze the files provided by the user and create a comprehensive document based on requirements",
+      "description": "Analyze the documents in the input_docs folder against these requirements: {requirements}\n\nSteps:\n1. Call list_documents to see every available file.\n2. Read each file with read_document. For long PDFs, keep calling with a later start_page until you have read every page.\n3. Extract the facts, figures, decisions, risks and open questions relevant to the requirements.\n4. Compare the documents: note where they agree, conflict or leave gaps.\n5. Write the report. Cite every claim as (filename, p. N) for PDFs or (filename) otherwise. If the documents do not answer part of the requirements, say so in the Gaps section.",
 
       // Clear definition of what the output should look like
-      "expected_output": "",
+      "expected_output": "A markdown report with these sections:\n# <Report title>\n## Executive Summary: 3-6 bullet points answering the requirements.\n## Documents Reviewed: one line per file with its type and page count.\n## Document Analysis: one subsection per document with key points, figures and decisions.\n## Cross-Document Findings: agreements, conflicts and patterns across files (omit if only one document).\n## Gaps and Open Questions: what the requirements asked that the documents do not answer.\n## Recommendations / Action Items: concrete next steps grounded in the documents.\nEvery factual claim carries a source citation.",
 
       // Optional task guardrail(s) validate output before completion
       // Use "guardrail" for one rule or "guardrails" for many
       // Failed guardrails retry up to guardrail_max_retries times
-      // "guardrail": "Every factual claim needs context support.",
+      "guardrail": "Every factual claim in the report must cite a source document from input_docs, and nothing may be stated that the documents do not support.",
+      "guardrail_max_retries": 2,
+      "output_file": "output/report.md",
       // "guardrails": [
       //   "Every factual claim must be supported by context.",
       //   "The answer must match the expected output format."
       // ],
-      // "guardrail_max_retries": 2,
 
       // Advanced task options:
       // Docs: https://docs.crewai.com/concepts/tasks
@@ -95,5 +96,7 @@
   // Use {placeholder} in agent or task text, for example:
   // "description": "Research {topic} and write a brief"
   // `crewai run` prompts for any placeholders missing from this object.
-  "inputs": {}
+  "inputs": {
+    "requirements": "Summarize the key points, figures, risks and action items in the documents"
+  }
 }
