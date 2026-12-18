@@ -1,0 +1,30 @@
+// crewai-eval — what "good" means for this crew.
+//
+// Written from your last run: every criterion below is a task's own
+// `expected_output`, which is the bar the crew set for itself. Say what YOU
+// want judged and the next `crewai eval` uses it.
+//
+// Each entry in `criteria` is one yes/no question about the final output, asked
+// and answered on its own. Write them so they can be answered from the output
+// alone — specific to this crew's job, not "is it well written".
+//
+// `task_criteria` and `agent_criteria` ask about one step instead: keyed by a
+// task's name or an agent's role, judged against that step's own output.
+//
+// `assertions` are checked in code, never by a judge: contains, not_contains,
+// regex, min_length, json_parses.
+{
+  "schema": "crewai.eval/v1",
+  "dataset": [
+    {
+      "id": "trace-1",
+      "inputs": {
+        "requirements": "Summarize the key points, figures, risks and action items in the documents"
+      },
+      "expected_output": "A markdown report with these sections:\n# <Report title>\n## Executive Summary: 3-6 bullet points answering the requirements.\n## Documents Reviewed: one line per file with its type and page count.\n## Document Analysis: one subsection per document with key points, figures and decisions.\n## Cross-Document Findings: agreements, conflicts and patterns across files (omit if only one document).\n## Gaps and Open Questions: what the requirements asked that the documents do not answer.\n## Recommendations / Action Items: concrete next steps grounded in the documents.\nEvery factual claim carries a source citation.",
+      "criteria": [
+        "The final output satisfies the task's expected output: A markdown report with these sections:\n# <Report title>\n## Executive Summary: 3-6 bullet points answering the requirements.\n## Documents Reviewed: one line per file with its type and page count.\n## Document Analysis: one subsection per document with key points, figures and decisions.\n## Cross-Document Findings: agreements, conflicts and patterns across files (omit if only one document).\n## Gaps and Open Questions: what the requirements asked that the documents do not answer.\n## Recommendations / Action Items: concrete next steps grounded in the documents.\nEvery factual claim carries a source citation."
+      ]
+    }
+  ]
+}
